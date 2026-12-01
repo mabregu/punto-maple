@@ -215,6 +215,18 @@ test('acepta el token de administrador', { skip: !ADMIN_TOKEN }, async () => {
   assert.equal(status, 200);
 });
 
+test('listado de pedidos incluye el detalle de productos', { skip: !ADMIN_TOKEN }, async () => {
+  const { body: order } = await postOrder();
+  const { status, body } = await api('/api/orders', {
+    headers: { 'x-admin-token': ADMIN_TOKEN },
+  });
+  assert.equal(status, 200);
+  const found = body.find((o) => o.code === order.code);
+  assert.ok(found);
+  assert.equal(found.items.length, 1);
+  assert.equal(found.items[0].name, 'Maple Clásico (30 Huevos Grandes)');
+});
+
 test('protege la administración de productos sin token', async () => {
   const { status } = await api('/api/products/admin');
   assert.equal(status, 401);

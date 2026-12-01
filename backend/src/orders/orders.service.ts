@@ -212,7 +212,25 @@ export class OrdersService {
              payment_status, payment_id, is_test, created_at
       FROM orders ORDER BY created_at DESC LIMIT 100
     `);
-    return rows;
+
+    const codes: string[] = rows.map((r) => r.code);
+    const itemsByCode: Record<string, Array<{ name: string; quantity: number }>> = {};
+    if (codes.length > 0) {
+      const { rows: items } = await pool.query(
+        `SELECT o.code, i.product_name, i.quantity
+         FROM order_items i
+         JOIN orders o ON o.id = i.order_id
+         WHERE o.code = ANY($1::text[])
+         ORDER BY i.created_at ASC`,
+        [codes],
+      );
+      for (const item of items) {
+        if (!itemsByCode[item.code]) itemsByCode[item.code] = [];
+        itemsByCode[item.code].push({ name: item.product_name, quantity: item.quantity });
+      }
+    }
+
+    return rows.map((r) => ({ ...r, items: itemsByCode[r.code] || [] }));
   }
 
   /** Borra únicamente pedidos marcados como prueba (y sus ítems/reseñas por cascade). */
