@@ -16,6 +16,14 @@ export class ReviewsService {
     if (rating < 1 || rating > 5) throw new BadRequestException('La calificación debe ser entre 1 y 5');
     if (!dto.orderCode?.trim()) throw new BadRequestException('Falta el código de pedido');
 
+    const photo = dto.photoUrl?.trim() || '';
+    if (photo.startsWith('data:image/') && photo.length > 1_200_000) {
+      throw new BadRequestException('La foto es demasiado grande. Elegí una imagen más chica.');
+    }
+    if (photo && !photo.startsWith('data:image/') && !/^https?:\/\//i.test(photo)) {
+      throw new BadRequestException('El link de la foto no es válido');
+    }
+
     const { rowCount } = await pool.query(
       `INSERT INTO reviews (order_code, rating, tags, comment, photo_url, status)
        VALUES ($1, $2, $3, $4, $5, 'pending')
@@ -28,7 +36,7 @@ export class ReviewsService {
         rating,
         dto.tags?.length ? dto.tags : [],
         dto.comment?.trim() || null,
-        dto.photoUrl?.trim() || null,
+        photo || null,
       ],
     );
     return { ok: (rowCount ?? 0) > 0, status: 'pending', message: '¡Gracias! Tu reseña será publicada tras la moderación.' };

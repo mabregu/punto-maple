@@ -6,8 +6,7 @@ interface Props {
 
 export default function PromoTracker({ totalMaples, threshold, isFreeShipping }: Props) {
   const percent = Math.min(100, Math.round((totalMaples / threshold) * 100));
-  const remaining = Math.max(0, +(threshold - totalMaples).toFixed(1));
-  const formatted = Number.isInteger(remaining) ? remaining : remaining.toFixed(1);
+  const remaining = Math.max(0, Math.ceil(threshold - totalMaples));
 
   return (
     <div className="max-w-5xl mx-auto px-4 mb-6">
@@ -17,9 +16,11 @@ export default function PromoTracker({ totalMaples, threshold, isFreeShipping }:
           <div>
             <p className="text-sm font-bold text-gray-900" id="promo-text">
               {isFreeShipping ? (
-                <>🎉 <strong>¡Tenés ENVÍO GRATIS asegurado!</strong> (Alcanzaste {totalMaples.toFixed(1)} maples)</>
+                <>🎉 <strong>¡Llegaste al ENVÍO GRATIS!</strong></>
               ) : (
-                <>Agregá <strong>{formatted} maple(s) más</strong> para tener <strong>ENVÍO GRATIS</strong></>
+                <>
+                  Agregá <strong>{remaining} {remaining === 1 ? 'maple de 30' : 'maples de 30'}</strong> más para el <strong>ENVÍO GRATIS</strong>
+                </>
               )}
             </p>
             <p className="text-xs text-gray-500">Juntate con un vecino, familiar o compañero y ahorrá el flete.</p>

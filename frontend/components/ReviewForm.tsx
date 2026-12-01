@@ -10,7 +10,7 @@ export default function ReviewForm({ code }: { code: string }) {
   const [hover, setHover] = useState(0);
   const [tags, setTags] = useState<string[]>([]);
   const [comment, setComment] = useState('');
-  const [photoUrl, setPhotoUrl] = useState('');
+  const [photo, setPhoto] = useState('');
   const [submitting, setSubmitting] = useState(false);
   const [done, setDone] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -23,6 +23,31 @@ export default function ReviewForm({ code }: { code: string }) {
       }
     });
   }, [code]);
+
+  const handlePhoto = (file?: File) => {
+    if (!file) return;
+    if (!file.type.startsWith('image/')) {
+      setError('Elegí una imagen (JPG o PNG).');
+      return;
+    }
+    const reader = new FileReader();
+    reader.onload = () => {
+      const img = new Image();
+      img.onload = () => {
+        const max = 1000;
+        const scale = Math.min(1, max / Math.max(img.width, img.height));
+        const canvas = document.createElement('canvas');
+        canvas.width = Math.round(img.width * scale);
+        canvas.height = Math.round(img.height * scale);
+        const ctx = canvas.getContext('2d');
+        if (!ctx) return;
+        ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+        setPhoto(canvas.toDataURL('image/jpeg', 0.72));
+      };
+      img.src = String(reader.result);
+    };
+    reader.readAsDataURL(file);
+  };
 
   const toggleTag = (tag: string) => {
     setTags((prev) => (prev.includes(tag) ? prev.filter((t) => t !== tag) : [...prev, tag]));
@@ -41,7 +66,7 @@ export default function ReviewForm({ code }: { code: string }) {
         rating,
         tags,
         comment: comment.trim(),
-        photoUrl: photoUrl.trim(),
+        photoUrl: photo,
       });
       setDone(true);
     } catch (e) {
@@ -142,15 +167,23 @@ export default function ReviewForm({ code }: { code: string }) {
 
         <div className="mb-6">
           <label className="text-xs font-bold uppercase tracking-wider text-gray-500 block mb-2">
-            Link a una foto (opcional)
+            Subí una foto (opcional)
           </label>
           <input
-            type="url"
-            value={photoUrl}
-            onChange={(e) => setPhotoUrl(e.target.value)}
-            placeholder="https://..."
-            className="w-full text-sm p-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-amber-500 focus:outline-none"
+            type="file"
+            accept="image/*"
+            onChange={(e) => handlePhoto(e.target.files?.[0])}
+            className="w-full text-sm p-3 rounded-lg border border-gray-300 bg-white file:mr-3 file:rounded-lg file:border-0 file:bg-amber-500 file:px-4 file:py-2 file:text-white file:font-bold"
           />
+          {photo && (
+            <div className="mt-3 flex items-center gap-3">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={photo} alt="Vista previa de tu foto" className="h-20 w-20 rounded-lg object-cover border border-gray-200" />
+              <button type="button" onClick={() => setPhoto('')} className="text-xs text-gray-600 underline">
+                Quitar foto
+              </button>
+            </div>
+          )}
         </div>
 
         {error && (

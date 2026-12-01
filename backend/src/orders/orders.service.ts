@@ -265,7 +265,7 @@ export class OrdersService {
       text += `Descuento por pago en efectivo (${rate}%): -${money(o.discount)}\n`;
     }
     text += `Envío: ${o.shipping === 0 ? 'GRATIS (Promo 3+ maples)' : money(o.shipping)}\n`;
-    text += `*TOTAL ESTIMADO: ${money(o.total)}*\n\n`;
+    text += `*TOTAL A PAGAR: ${money(o.total)}*\n\n`;
     text += `_¿Qué día y franja horaria tienen reparto para mi zona?_`;
     return text;
   }

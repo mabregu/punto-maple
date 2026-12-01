@@ -26,7 +26,7 @@ const EMPTY_FORM: CheckoutForm = {
   payMethod: 'Efectivo al recibir',
 };
 
-type Review = { rating: number; comment: string | null; customerName: string | null; tags: string[] };
+type Review = { rating: number; comment: string | null; customerName: string | null; tags: string[]; photoUrl?: string | null };
 
 const STORAGE_KEY = 'pm_customer_data';
 const SAVED_FIELDS: Array<keyof CheckoutForm> = [
@@ -232,6 +232,9 @@ export default function PuntoMapleApp() {
           <h3 className="text-lg sm:text-xl font-bold text-gray-900">Elegí tu presentación:</h3>
           <span className="text-xs text-gray-500">Precios actualizados</span>
         </div>
+        <p className="mb-4 text-xs text-gray-500">
+          Un <strong>maple</strong> es una cajita de huevos: elegí de 6, 12 o 30 unidades.
+        </p>
         {!catalogLive && (
           <div className="mb-4 flex flex-wrap items-center justify-between gap-2 rounded-lg border border-amber-200 bg-amber-50 px-3 py-2 text-[11px] text-amber-800">
             <span>

@@ -100,20 +100,20 @@ export default function OrderStatus({ code, initialStatus }: Props) {
             </div>
             {order.paymentId && (
               <div className="flex justify-between">
-                <span className="text-gray-500">ID de pago MP</span>
+                <span className="text-gray-500">Comprobante de pago</span>
                 <span className="font-mono text-gray-700">{order.paymentId}</span>
               </div>
             )}
           </div>
         )}
 
-        {(order?.status === 'entregado' || order?.paymentStatus === 'approved') && (
+        {order?.status === 'entregado' && (
           <div className="mb-3">
             <a
               href={`/reseniar/${code}`}
               className="block w-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-3 px-6 rounded-xl"
             >
-              ¿Te gustaron los huevos? Dejá tu opinión
+              ¿Ya recibiste tus huevos? Contanos cómo estuvieron
             </a>
           </div>
         )}

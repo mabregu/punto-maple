@@ -252,6 +252,19 @@ test('rechaza "pagado" como estado de entrega', { skip: !ADMIN_TOKEN }, async ()
   assert.equal(status, 400);
 });
 
+test('rechaza una foto demasiado grande', async () => {
+  const { body: order } = await postOrder();
+  const { status } = await api('/api/reviews', {
+    method: 'POST',
+    body: JSON.stringify({
+      orderCode: order.code,
+      rating: 5,
+      photoUrl: `data:image/jpeg;base64,${'x'.repeat(1_200_001)}`,
+    }),
+  });
+  assert.equal(status, 400);
+});
+
 test('cupón inválido es rechazado', async () => {
   const { status, body } = await api('/api/coupons/validate', {
     method: 'POST',

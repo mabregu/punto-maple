@@ -98,8 +98,8 @@ curl https://punto-maple-backend.onrender.com/api/health
 ## C-3. Circuito de reseñas
 
 1. En `/admin`, pasá un pedido a **entregado**.
-2. Abrí `/pedido/[código]` → aparece el botón **"¿Te gustaron los huevos? Dejá tu opinión"**.
-3. Entrá a `/reseniar/[código]`: elegí estrellas, etiquetas opcionales y comentario.
+2. Abrí `/pedido/[código]` → el botón **"¿Ya recibiste tus huevos? Contanos cómo estuvieron"** aparece **solo cuando el pedido está entregado** (no antes, aunque el pago esté aprobado).
+3. Entrá a `/reseniar/[código]`: elegí estrellas, etiquetas opcionales, comentario y **subí una foto si querés** (se-redimensiona automáticamente).
 4. Al enviar, la reseña queda como `pending` y **no se publica todavía**.
 5. En `/admin` → **Reseñas por moderar** aparece con *Aprobar* / *Rechazar*.
 6. Si aprobás, se muestra en la tienda en **"Lo que dicen nuestros vecinos"** con el promedio.

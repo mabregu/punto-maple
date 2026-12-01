@@ -69,6 +69,9 @@ export default function CartDrawer({
   locationMsg,
 }: Props) {
   const items = Object.entries(cart);
+  const deliverySchedule = /la plata/i.test(form.zone)
+    ? 'martes y viernes, 14 a 19 hs'
+    : 'lunes y jueves, 14 a 18 hs';
 
   return (
     <div
@@ -153,7 +156,7 @@ export default function CartDrawer({
               <div className="rounded-xl bg-emerald-50 border border-emerald-200 p-3 text-xs text-emerald-800">
                 <strong>✅ Pedido {result.code} registrado.</strong>
                 <br />
-                Se abrió WhatsApp con tu resumen. Si no se abrió,{' '}
+                Enviá el mensaje que se abrió en WhatsApp para confirmarlo. Si no se abrió,{' '}
                 <a
                   href={`https://wa.me/${process.env.NEXT_PUBLIC_WHATSAPP_PHONE || '5492210000000'}?text=${encodeURIComponent(result.whatsappText)}`}
                   target="_blank"
@@ -163,6 +166,10 @@ export default function CartDrawer({
                   tocá acá
                 </a>
                 .
+                <br />
+                <a href={`/pedido/${result.code}`} className="mt-1 inline-block underline font-bold">
+                  Ver estado de mi pedido →
+                </a>
               </div>
             )}
             {error && (
@@ -177,6 +184,10 @@ export default function CartDrawer({
                 </button>
               )}
             </div>
+
+            <p className="text-[11px] text-amber-800 bg-amber-50 border border-amber-200 rounded-lg px-3 py-2">
+              🚚 Reparto en {form.zone}: {deliverySchedule}
+            </p>
 
             <button
               type="button"
@@ -312,6 +323,11 @@ export default function CartDrawer({
                   </label>
                 ))}
               </div>
+              {form.payMethod === 'Transferencia (CBU/Alias)' && (
+                <p className="text-[10px] text-gray-500 mt-2">
+                  Te pasamos el alias y el CBU por WhatsApp apenas confirmes el pedido.
+                </p>
+              )}
             </div>
 
             <div className="border-t border-gray-200 pt-2 text-xs space-y-1">
@@ -342,7 +358,7 @@ export default function CartDrawer({
                 </span>
               </div>
               <div className="flex justify-between text-sm font-black text-gray-900 pt-1 border-t border-gray-200">
-                <span>TOTAL ESTIMADO:</span>
+                <span>Total a pagar:</span>
                 <span className="text-amber-600 text-base">${totals.total.toLocaleString('es-AR')}</span>
               </div>
             </div>
@@ -355,10 +371,20 @@ export default function CartDrawer({
               <svg className="w-5 h-5 fill-current" viewBox="0 0 24 24">
                 <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.771-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.007c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.861.173.086.275.072.376-.044.101-.116.433-.506.549-.68.116-.173.231-.144.39-.086s1.011.477 1.184.564.289.13.332.202c.043.073.043.419-.101.824z" />
               </svg>
-              <span>{submitting ? 'Registrando pedido...' : 'Confirmar Pedido por WhatsApp'}</span>
+              <span>
+                {submitting
+                  ? form.payMethod === 'Mercado Pago'
+                    ? 'Preparando el pago…'
+                    : 'Registrando pedido…'
+                  : form.payMethod === 'Mercado Pago'
+                    ? 'Ir a pagar con Mercado Pago →'
+                    : 'Enviar pedido por WhatsApp →'}
+              </span>
             </button>
             <p className="text-[10px] text-gray-500 text-center">
-              Se registra tu pedido y se abre WhatsApp con el resumen listo para enviar.
+              {form.payMethod === 'Mercado Pago'
+                ? 'Te llevamos al checkout de Mercado Pago para pagar de forma segura.'
+                : 'Se abre WhatsApp con el resumen listo. No olvides enviarlo.'}
             </p>
           </div>
         </div>

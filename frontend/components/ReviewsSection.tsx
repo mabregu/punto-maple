@@ -3,6 +3,7 @@ interface Review {
   comment: string | null;
   customerName: string | null;
   tags: string[];
+  photoUrl?: string | null;
 }
 
 export default function ReviewsSection({ reviews }: { reviews: Review[] }) {
@@ -22,6 +23,14 @@ export default function ReviewsSection({ reviews }: { reviews: Review[] }) {
         {reviews.slice(0, 6).map((review, i) => (
           <div key={i} className="bg-white rounded-2xl border border-amber-100 p-4 shadow-sm">
             <div className="text-amber-500 text-sm mb-1">{'★'.repeat(review.rating)}{'☆'.repeat(5 - review.rating)}</div>
+            {review.photoUrl && (
+              // eslint-disable-next-line @next/next/no-img-element
+              <img
+                src={review.photoUrl}
+                alt="Foto enviada por el cliente"
+                className="mb-2 h-28 w-full rounded-lg object-cover border border-amber-100"
+              />
+            )}
             <p className="text-xs text-gray-700">{review.comment || 'Muy buenos huevos, ¡gracias!'}</p>
             <div className="mt-2 flex flex-wrap gap-1">
               {review.tags?.map((tag) => (
