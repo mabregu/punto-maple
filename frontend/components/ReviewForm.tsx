@@ -61,8 +61,19 @@ export default function ReviewForm({ code }: { code: string }) {
     setSubmitting(true);
     setError(null);
     try {
+      let authorName: string | undefined;
+      try {
+        const saved = JSON.parse(localStorage.getItem('pm_customer_data') || '{}');
+        if (typeof saved.customerName === 'string' && saved.customerName.trim()) {
+          const parts = saved.customerName.trim().split(/\s+/);
+          authorName = `${parts[0]} ${parts[1]?.[0] ? parts[1][0] + '.' : ''}`.trim();
+        }
+      } catch {
+        /* sin datos guardados */
+      }
       await submitReview({
         orderCode: code,
+        authorName,
         rating,
         tags,
         comment: comment.trim(),

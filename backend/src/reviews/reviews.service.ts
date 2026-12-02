@@ -3,6 +3,7 @@ import { pool } from '../db';
 
 export interface CreateReviewDto {
   orderCode: string;
+  authorName?: string;
   rating: number;
   tags?: string[];
   comment?: string;
@@ -25,14 +26,16 @@ export class ReviewsService {
     }
 
     const { rowCount } = await pool.query(
-      `INSERT INTO reviews (order_code, rating, tags, comment, photo_url, status)
-       VALUES ($1, $2, $3, $4, $5, 'pending')
+      `INSERT INTO reviews (order_code, author_name, rating, tags, comment, photo_url, status)
+       VALUES ($1, $2, $3, $4, $5, $6, 'pending')
        ON CONFLICT (order_code) DO UPDATE SET
+         author_name = EXCLUDED.author_name,
          rating = EXCLUDED.rating, tags = EXCLUDED.tags,
          comment = EXCLUDED.comment, photo_url = EXCLUDED.photo_url,
          status = 'pending', updated_at = now()`,
       [
         dto.orderCode.trim(),
+        dto.authorName?.trim() || null,
         rating,
         dto.tags?.length ? dto.tags : [],
         dto.comment?.trim() || null,
@@ -45,7 +48,7 @@ export class ReviewsService {
   async findApproved() {
     const { rows } = await pool.query(`
       SELECT r.rating, r.tags, r.comment, r.photo_url, r.created_at,
-             o.customer_name
+             COALESCE(r.author_name, o.customer_name) AS display_name
       FROM reviews r
       LEFT JOIN orders o ON o.code = r.order_code
       WHERE r.status = 'approved'
@@ -57,7 +60,7 @@ export class ReviewsService {
       tags: r.tags,
       comment: r.comment,
       photoUrl: r.photo_url,
-      customerName: r.customer_name,
+      customerName: r.display_name || 'Vecino',
       createdAt: r.created_at,
     }));
   }

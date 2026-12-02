@@ -58,7 +58,8 @@ CREATE TABLE IF NOT EXISTS order_items (
 
 CREATE TABLE IF NOT EXISTS reviews (
   id          UUID PRIMARY KEY DEFAULT gen_random_uuid(),
-  order_code  TEXT NOT NULL UNIQUE REFERENCES orders(code) ON DELETE CASCADE,
+  order_code  TEXT NOT NULL UNIQUE,
+  author_name TEXT,
   rating      INTEGER NOT NULL CHECK (rating BETWEEN 1 AND 5),
   tags        TEXT[] NOT NULL DEFAULT '{}',
   comment     TEXT,

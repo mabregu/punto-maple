@@ -129,6 +129,7 @@ export async function toggleCoupon(token: string, code: string, active: boolean)
 
 export interface ReviewPayload {
   orderCode: string;
+  authorName?: string;
   rating: number;
   tags?: string[];
   comment?: string;
