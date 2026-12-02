@@ -11,7 +11,7 @@ export default function Header({ cartCount, onOpenCart }: Props) {
       <div className="bg-amber-500 text-white text-xs sm:text-sm font-semibold py-2 px-4 text-center tracking-wide shadow-sm flex items-center justify-center gap-2">
         <span>🚚</span>
         <span>
-          <strong>¡ENVÍO GRATIS</strong> en Ensenada, Berisso y La Plata a partir de <strong>3 maples</strong>!
+          <strong>¡ENVÍO GRATIS</strong> en Ensenada, Berisso y La Plata llevando <strong>3 cajitas de 30 huevos</strong>!
         </span>
       </div>
 

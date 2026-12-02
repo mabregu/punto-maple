@@ -12,16 +12,16 @@ export default function HowItWorks() {
             </div>
             <h4 className="font-bold text-gray-900">Armás tu pedido</h4>
             <p className="text-xs text-gray-600 mt-1">
-              Elegís maples o docenas. Recordá que con 3 maples el envío es gratis.
+              Elegí cajitas de 6, 12 o 30 huevos. Con 3 cajitas de 30, el envío es gratis.
             </p>
           </div>
           <div className="p-4 rounded-xl bg-amber-50/50 border border-amber-100">
             <div className="w-12 h-12 mx-auto rounded-full bg-amber-200 flex items-center justify-center text-2xl mb-3">
               2️⃣
             </div>
-            <h4 className="font-bold text-gray-900">Confirmación por WhatsApp</h4>
+            <h4 className="font-bold text-gray-900">Confirmás y pagás como quieras</h4>
             <p className="text-xs text-gray-600 mt-1">
-              Al finalizar, se abre tu WhatsApp con el resumen y el código de pedido listos para enviar.
+              Elegí Efectivo (10% off), Transferencia o pagá online con Mercado Pago. Te confirmamos todo por WhatsApp.
             </p>
           </div>
           <div className="p-4 rounded-xl bg-amber-50/50 border border-amber-100">
@@ -30,12 +30,12 @@ export default function HowItWorks() {
             </div>
             <h4 className="font-bold text-gray-900">Entrega en tu puerta</h4>
             <p className="text-xs text-gray-600 mt-1">
-              Llegamos en auto particular con los maples cuidados. Pagás al recibir o por transferencia.
+              Llegamos en auto con los maples cuidados, en el día de tu zona. Si hay un problema, te lo reponemos.
             </p>
           </div>
         </div>
 
-        <div className="mt-8 p-4 rounded-2xl bg-gray-50 border border-gray-200 max-w-3xl mx-auto text-xs sm:text-sm">
+        <div id="entregas" className="mt-8 p-4 rounded-2xl bg-gray-50 border border-gray-200 max-w-3xl mx-auto text-xs sm:text-sm scroll-mt-24">
           <p className="font-bold text-gray-800 mb-2 text-center text-sm">📅 Días de reparto programado:</p>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-gray-600">
             <div className="flex items-start gap-2">

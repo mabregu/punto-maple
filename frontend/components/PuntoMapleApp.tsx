@@ -37,7 +37,7 @@ export default function PuntoMapleApp() {
   const [products, setProducts] = useState<Product[]>(FALLBACK_PRODUCTS);
   const [catalogLive, setCatalogLive] = useState(false);
   const [reviews, setReviews] = useState<Review[]>([]);
-  const [cart, setCart] = useState<Record<string, number>>({ 'maple-30': 1 });
+  const [cart, setCart] = useState<Record<string, number>>({});
   const [drawerOpen, setDrawerOpen] = useState(false);
   const [form, setForm] = useState<CheckoutForm>(EMPTY_FORM);
   const [submitting, setSubmitting] = useState(false);
@@ -227,7 +227,7 @@ export default function PuntoMapleApp() {
         isFreeShipping={totals.isFreeShipping}
       />
 
-      <main className="max-w-5xl mx-auto px-4 pb-16">
+      <main id="productos" className="max-w-5xl mx-auto px-4 pb-16 scroll-mt-24">
         <div className="flex items-center justify-between mb-4">
           <h3 className="text-lg sm:text-xl font-bold text-gray-900">Elegí tu presentación:</h3>
           <span className="text-xs text-gray-500">Precios actualizados</span>

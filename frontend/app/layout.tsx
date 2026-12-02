@@ -4,7 +4,7 @@ import './globals.css';
 export const metadata: Metadata = {
   title: 'Punto Maple | Huevos Frescos de Granja a Domicilio',
   description:
-    'Huevos de gallinas de campo en Punta Lara, entregados frescos en Ensenada, Berisso y La Plata. Envío gratis a partir de 3 maples.',
+    'Huevos frescos de campo en Punta Lara, entregados en 48 h en Ensenada, Berisso y La Plata. Envío gratis llevando 3 cajitas de 30 huevos.',
   keywords: ['huevos frescos', 'Punta Lara', 'Ensenada', 'Berisso', 'La Plata', 'maples', 'delivery'],
   openGraph: {
     title: 'Punto Maple | Del nido a tu puerta, frescos de verdad',

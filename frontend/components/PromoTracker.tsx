@@ -23,7 +23,7 @@ export default function PromoTracker({ totalMaples, threshold, isFreeShipping }:
                 </>
               )}
             </p>
-            <p className="text-xs text-gray-500">Juntate con un vecino, familiar o compañero y ahorrá el flete.</p>
+            <p className="text-xs text-gray-500">Juntate con un vecino y dividimos el flete. Un maple es una cajita de 30 huevos.</p>
           </div>
         </div>
         <div className="w-full sm:w-48 bg-gray-100 rounded-full h-3 overflow-hidden border border-gray-200">
