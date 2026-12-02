@@ -233,10 +233,28 @@ export class OrdersService {
     return rows.map((r) => ({ ...r, items: itemsByCode[r.code] || [] }));
   }
 
-  /** Borra únicamente pedidos marcados como prueba (y sus ítems/reseñas por cascade). */
+  /** Borra únicamente pedidos marcados como prueba y sus datos asociados. */
   async deleteTestOrders() {
-    const { rowCount } = await pool.query(`DELETE FROM orders WHERE is_test = true`);
-    return { deleted: rowCount ?? 0 };
+    const client = await pool.connect();
+    try {
+      await client.query('BEGIN');
+      const { rows } = await client.query(
+        `SELECT code FROM orders WHERE is_test = true`,
+      );
+      const codes: string[] = rows.map((r) => r.code);
+      if (codes.length > 0) {
+        await client.query(`DELETE FROM reviews WHERE order_code = ANY($1::text[])`, [codes]);
+        await client.query(`DELETE FROM coupons WHERE code LIKE 'GRACIAS-%' AND description = 'Descuento por tu reseña' AND code NOT IN (SELECT COALESCE(reward_coupon_code, '') FROM reviews)`);
+      }
+      const { rowCount } = await client.query(`DELETE FROM orders WHERE is_test = true`);
+      await client.query('COMMIT');
+      return { deleted: rowCount ?? 0 };
+    } catch (error) {
+      await client.query('ROLLBACK');
+      throw error;
+    } finally {
+      client.release();
+    }
   }
 
   async updateStatus(code: string, status: string) {
