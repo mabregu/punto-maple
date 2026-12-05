@@ -2,7 +2,7 @@
 
 import { useEffect, useMemo, useState } from 'react';
 import { createOrder, createPaymentPreference, fetchProducts, fetchReviews, validateCoupon } from '@/lib/api';
-import { CASH_DISCOUNT_RATE, FREE_SHIPPING_THRESHOLD, SHIPPING_COST_ARS, WHATSAPP_PHONE } from '@/lib/config';
+import { CASH_DISCOUNT_RATE, FREE_SHIPPING_MIN_SUBTOTAL, FREE_SHIPPING_THRESHOLD, SHIPPING_COST_ARS, WHATSAPP_PHONE } from '@/lib/config';
 import { FALLBACK_PRODUCTS } from '@/lib/fallback';
 import { detectAddress } from '@/lib/location';
 import type { AppliedCoupon, CheckoutForm, OrderResult, Product, Totals } from '@/lib/types';
@@ -95,7 +95,8 @@ export default function PuntoMapleApp() {
     const isCash = /efectivo/i.test(form.payMethod);
     const afterCoupon = subtotal - couponDiscount;
     const discount = isCash ? Math.round(afterCoupon * CASH_DISCOUNT_RATE) : 0;
-    const isFreeShipping = totalMaples >= FREE_SHIPPING_THRESHOLD;
+    const isFreeShipping =
+      totalMaples >= FREE_SHIPPING_THRESHOLD || subtotal >= FREE_SHIPPING_MIN_SUBTOTAL;
     const shipping = totalItems === 0 ? 0 : isFreeShipping ? 0 : SHIPPING_COST_ARS;
     return {
       subtotal,
@@ -224,6 +225,8 @@ export default function PuntoMapleApp() {
       <PromoTracker
         totalMaples={totals.totalMaples}
         threshold={FREE_SHIPPING_THRESHOLD}
+        subtotal={totals.subtotal}
+        minSubtotal={FREE_SHIPPING_MIN_SUBTOTAL}
         isFreeShipping={totals.isFreeShipping}
       />
 

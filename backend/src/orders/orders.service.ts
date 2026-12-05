@@ -95,8 +95,12 @@ export class OrdersService {
     const discount = isCash ? Math.round(afterCoupon * discountRate) : 0;
 
     const threshold = Number(process.env.FREE_SHIPPING_MAPLES_THRESHOLD || 3);
+    const minSubtotal = Number(process.env.FREE_SHIPPING_MIN_SUBTOTAL_ARS || 15000);
     const shippingCost = Number(process.env.SHIPPING_COST_ARS || 1500);
-    const shipping = totalMaples >= threshold ? 0 : shippingCost;
+    const qualifiesByMaples = totalMaples >= threshold;
+    const qualifiesByAmount = subtotal >= minSubtotal;
+    const isFreeShipping = qualifiesByMaples || qualifiesByAmount;
+    const shipping = isFreeShipping ? 0 : shippingCost;
     const total = afterCoupon - discount + shipping;
     const code = orderCode();
 
@@ -163,7 +167,7 @@ export class OrdersService {
       shippingArs: shipping,
       totalArs: total,
       totalMaples: Number(totalMaples.toFixed(2)),
-      isFreeShipping: shipping === 0,
+      isFreeShipping,
       whatsappText: this.buildWhatsappText({
         code, customerName: dto.customerName.trim(), phone: dto.phone,
         zone: dto.zone.trim(), street: dto.street.trim(), between: dto.between,
@@ -300,7 +304,7 @@ export class OrdersService {
     if (o.discount > 0) {
       text += `Descuento por pago en efectivo (${rate}%): -${money(o.discount)}\n`;
     }
-    text += `Envío: ${o.shipping === 0 ? 'GRATIS (Promo 3+ maples)' : money(o.shipping)}\n`;
+    text += `Envío: ${o.shipping === 0 ? 'GRATIS' : money(o.shipping)}\n`;
     text += `*TOTAL A PAGAR: ${money(o.total)}*\n\n`;
     text += `_¿Qué día y franja horaria tienen reparto para mi zona?_`;
     return text;

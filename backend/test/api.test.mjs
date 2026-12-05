@@ -150,6 +150,19 @@ test('webhook sin firma es rechazado', async () => {
   assert.equal(status, 401);
 });
 
+test('envío gratis por monto mínimo con formatos chicos', async () => {
+  const price = (await catalog())['docena-12'].priceArs;
+  const quantity = Math.ceil(15000 / price);
+  const { status, body } = await postOrder({
+    items: [{ productId: 'docena-12', quantity }],
+  });
+  assert.equal(status, 201);
+  assert.ok(body.subtotalArs >= 15000);
+  assert.ok(body.totalMaples < 3);
+  assert.equal(body.isFreeShipping, true);
+  assert.equal(body.shippingArs, 0);
+});
+
 test('envío pagado con 2,4 maples', async () => {
   const cat = await catalog();
   const subtotal = cat['maple-30'].priceArs * 2 + cat['docena-12'].priceArs;

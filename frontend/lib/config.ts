@@ -11,6 +11,10 @@ export const SHIPPING_COST_ARS = Number(
   process.env.NEXT_PUBLIC_SHIPPING_COST_ARS || 1500,
 );
 
+export const FREE_SHIPPING_MIN_SUBTOTAL = Number(
+  process.env.NEXT_PUBLIC_FREE_SHIPPING_MIN_SUBTOTAL_ARS || 15000,
+);
+
 export const CASH_DISCOUNT_RATE = Number(
   process.env.NEXT_PUBLIC_CASH_DISCOUNT_RATE || 0.1,
 );
