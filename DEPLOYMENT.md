@@ -13,9 +13,11 @@
 
 ## Accesos
 
-- **Token del panel interno (`/admin`)**: `PM-ADM-c38316d30b8340699433b91a`
+- **Token del panel interno (`/admin`)**: `TU_TOKEN_DE_ADMIN` (ejemplo; el valor real se cambió y no se guarda en el repo).
   - Se envía como header `x-admin-token` a los endpoints protegidos.
-  - **Recomendación:** rotarlo en Render → Environment → `ADMIN_TOKEN`.
+  - Se configura en **Render → servicio `punto-maple-backend` → Environment → `ADMIN_TOKEN`**. Nunca en Vercel ni en el código.
+  - Si se te pierde, rotalo ahí: generá un valor nuevo, guardalo y hacé clic en **Cerrar sesión** en `/admin` para que el navegador suelte el anterior.
+  - **No compartas el token real en chats, capturas ni commits.**
 - **WhatsApp configurado**: `5491134591224` (corresponde a 11 3459-1224).
 
 ## Infraestructura
