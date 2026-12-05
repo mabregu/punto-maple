@@ -73,6 +73,14 @@ Render (plan free) suspende el servicio tras ~15 min de inactividad. Hay un work
 
 **Defensa en profundidad ya implementada en la tienda:** si Render está despertando, el front usa un catálogo de respaldo, los fetches tienen timeout (8 s en lecturas) y aparece un aviso con botón *Reintentar*. Así la tienda nunca queda en blanco durante un cold start.
 
+## Envío gratis
+
+Dos caminos (configurables por env vars):
+- `FREE_SHIPPING_MAPLES_THRESHOLD=3` → 3 maples (cajitas de 30).
+- `FREE_SHIPPING_MIN_SUBTOTAL_ARS=15000` → compras desde $15.000, para que los formatos chicos también puedan acceder.
+
+En Vercel: `NEXT_PUBLIC_FREE_SHIPPING_MAPLES_THRESHOLD` y `NEXT_PUBLIC_FREE_SHIPPING_MIN_SUBTOTAL_ARS`.
+
 ## Edición de precios
 
 Desde `/admin` → **Productos y precios** se puede cambiar el precio, la equivalencia en maples (umbral de envío gratis) y la visibilidad de cada SKU sin tocar código ni redesplegar. Los pedidos ya realizados conservan el precio histórico en `order_items`.
